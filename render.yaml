@@ -1,0 +1,15 @@
+# Render "Blueprint": New + -> Blueprint -> pick this repo. Free plan, Docker build (trains the model during build).
+services:
+  - type: web
+    name: smart-canal-monitor
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: DEMO_MODE
+        value: "true"          # set to "false" once real sensor nodes send data
+      - key: DEMO_INTERVAL_SEC
+        value: "0.5"
+      # - key: API_KEY         # uncomment + set in the Render dashboard to protect ingestion
+      #   sync: false

@@ -1,0 +1,6 @@
+{
+  "_note": "PLACEHOLDER values (typical analog-kit defaults). Run `python -m sensor_node.calibrate` at the site to replace them.",
+  "ph":        {"slope": -5.70, "intercept": 21.34},
+  "turbidity": {"coeffs": [-1120.0, 5742.0, -4353.0]},
+  "do":        {"slope": 6.2, "intercept": 0.0}
+}

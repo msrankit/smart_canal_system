@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Canal Water Quality Monitor</title>
+<style>
+  :root { --bg:#f4f7f6; --card:#fff; --ink:#16302b; --mute:#6b7f7a; --line:#dbe5e2;
+          --low:#2e9e6b; --med:#e0a100; --high:#d64545; --wait:#9aa8a4; --accent:#0f766e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:var(--accent); color:#fff; padding:16px 24px; }
+  header h1 { margin:0; font-size:20px; } header p { margin:4px 0 0; font-size:13px; opacity:.85; }
+  main { max-width:1200px; margin:0 auto; padding:20px; display:grid; gap:20px; grid-template-columns: 2fr 1fr; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .cards { display:grid; gap:12px; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); grid-column:1/-1; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; }
+  .node { cursor:pointer; } .node.sel { outline:2px solid var(--accent); }
+  .badge { display:inline-block; padding:2px 10px; border-radius:99px; color:#fff; font-size:12px; font-weight:600; }
+  .row { display:flex; justify-content:space-between; align-items:center; }
+  .vals { display:flex; gap:14px; margin-top:10px; font-size:13px; color:var(--mute); } .vals b { color:var(--ink); font-size:15px; }
+  h2 { font-size:15px; margin:0 0 10px; }
+  .alert { border-left:4px solid var(--med); padding:6px 10px; margin-bottom:8px; background:#fafcfb; font-size:13px; border-radius:4px; }
+  .alert.critical { border-color:var(--high); } .alert small { color:var(--mute); display:block; }
+  .empty { color:var(--mute); font-size:13px; }
+  svg text { font-size:10px; fill:var(--mute); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="/static/vendor/react.production.min.js"></script>
+<script src="/static/vendor/react-dom.production.min.js"></script>
+<script src="/static/app.js"></script>
+
+</body>
+</html>
