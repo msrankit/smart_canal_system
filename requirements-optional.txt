@@ -1,0 +1,3 @@
+# Only needed for Kafka streaming / MongoDB storage (installed in the Docker image)
+kafka-python>=2.0.2
+pymongo>=4.6

@@ -1,0 +1,41 @@
+# Full stack:  docker compose up --build              -> dashboard at http://localhost:8000
+# With demo data:  docker compose --profile demo up --build
+# NOTE: this compose file follows the standard single-node Kafka (KRaft) setup but was NOT run in the
+# authoring sandbox (no Docker there). First run may need small tweaks.
+services:
+  kafka:
+    image: apache/kafka:3.8.0
+    ports: ["29092:29092"]   # for Pi nodes on the LAN, replace "localhost" in HOST advertised listener with the server IP
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,HOST://:29092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,HOST://localhost:29092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+  mongo:
+    image: mongo:7
+    volumes: ["mongo_data:/data/db"]
+  backend:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      DEMO_MODE: "false"          # the 'demo' profile below feeds data through Kafka instead
+      KAFKA_BOOTSTRAP: kafka:9092
+      MONGO_URI: mongodb://mongo:27017
+      # API_KEY: change-me                              # require X-API-Key on HTTP ingestion
+      # ALERT_WEBHOOK_URL: https://your-system/hook     # push alerts to existing systems
+    depends_on: [kafka, mongo]
+  simulator:
+    build: .
+    profiles: ["demo"]
+    command: python -m simulator.run_nodes --kafka kafka:9092
+    depends_on: [backend]
+volumes:
+  mongo_data:
